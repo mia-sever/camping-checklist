@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>캠핑 체크리스트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#2D4A3E;--moss:#4A7C59;--sage:#7DAE8A;
+  --cream:#F5F0E8;--ember:#C4622D;--sky:#6B9AB8;
+  --lav:#8B7BA8;--gold:#C9963A;--bark:#8B6F47;
+  --text:#1C2B24;--muted:#5A7A6A;--card:#FDFAF5;
+  --border:rgba(45,74,62,0.13);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;}
+
+/* ── HERO ── */
+.hero{background:var(--forest);padding:2.5rem 2rem 0;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 25% 70%,rgba(74,124,89,.45) 0%,transparent 55%),radial-gradient(ellipse at 80% 15%,rgba(107,154,184,.2) 0%,transparent 50%);}
+.hero-eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--sage);margin-bottom:.6rem;position:relative;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);color:#fff;line-height:1.2;position:relative;margin-bottom:.5rem;}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.55);position:relative;margin-bottom:1.5rem;}
+
+/* ── CATEGORY ── */
+.cat-wrap{background:var(--forest);padding:0 2rem 1.5rem;}
+.cat-inner{max-width:900px;margin:0 auto;}
+.cat-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.75rem;display:block;}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.cat-card{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:14px;padding:1rem .75rem;cursor:pointer;transition:all .2s;text-align:center;position:relative;overflow:hidden;}
+.cat-card:hover{border-color:rgba(125,174,138,.5);background:rgba(255,255,255,.1);}
+.cat-card:active{transform:scale(.96);}
+.cat-card.active{border-color:var(--sage);background:rgba(125,174,138,.15);box-shadow:0 0 0 3px rgba(125,174,138,.2);}
+.cat-emoji{font-size:26px;display:block;margin-bottom:.4rem;}
+.cat-name{font-size:13px;font-weight:700;color:#fff;display:block;margin-bottom:.2rem;}
+.cat-desc{font-size:11px;color:rgba(255,255,255,.45);line-height:1.4;}
+
+/* ── OPTIONS ── */
+.opts-wrap{background:var(--forest);padding:0 2rem 1.75rem;border-bottom:1px solid rgba(255,255,255,.08);}
+.opts-inner{max-width:900px;margin:0 auto;display:flex;gap:1.5rem;flex-wrap:wrap;}
+.opt-group{display:flex;flex-direction:column;gap:6px;}
+.opt-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);}
+.opt-pills{display:flex;gap:6px;flex-wrap:wrap;-webkit-overflow-scrolling:touch;}
+.pill{padding:5px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.18);font-size:12px;font-family:'Noto Sans KR',sans-serif;color:rgba(255,255,255,.55);background:rgba(255,255,255,.06);cursor:pointer;transition:all .18s;}
+.pill:hover{border-color:rgba(125,174,138,.5);color:rgba(255,255,255,.9);}
+.pill:active{transform:scale(.94);}
+.pill.active{background:rgba(125,174,138,.2);border-color:var(--sage);color:#fff;}
+.fixed-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 13px;border-radius:99px;font-size:12px;color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);cursor:default;}
+
+/* ── GENERATE BTN ── */
+.gen-wrap{background:var(--forest);padding:0 2rem 1.75rem;}
+.gen-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:flex-end;gap:14px;}
+.gen-hint{
+  order:-1;
+  display:flex;align-items:center;gap:7px;
+  font-size:13px;font-weight:500;
+  color:rgba(255,255,255,.92);
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  padding:8px 14px;
+  border-radius:10px;
+  letter-spacing:.01em;
+  line-height:1.4;
+  transition:all .25s;
+}
+.gen-hint::before{
+  content:'';
+  display:inline-block;
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--sage);
+  flex-shrink:0;
+  box-shadow:0 0 6px rgba(125,174,138,.8);
+  animation:hint-pulse 2s ease-in-out infinite;
+}
+@keyframes hint-pulse{
+  0%,100%{opacity:1;transform:scale(1);}
+  50%{opacity:.5;transform:scale(.75);}
+}
+.gen-btn{
+  position:relative;
+  display:flex;align-items:center;gap:9px;
+  padding:12px 28px;
+  font-size:14px;font-weight:700;font-family:'Noto Sans KR',sans-serif;
+  color:#fff;cursor:pointer;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  box-shadow:0 4px 24px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.2);
+  transition:all .25s cubic-bezier(.4,0,.2,1);
+  overflow:hidden;
+}
+.gen-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 60%,transparent 100%);
+  border-radius:inherit;pointer-events:none;
+}
+.gen-btn::after{
+  content:'';position:absolute;
+  top:-60%;left:-20%;width:60%;height:200%;
+  background:rgba(255,255,255,.08);
+  transform:skewX(-20deg);
+  transition:left .4s ease;
+  pointer-events:none;
+}
+.gen-btn:hover{
+  background:rgba(255,255,255,.2);
+  border-color:rgba(255,255,255,.4);
+  box-shadow:0 8px 32px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.3);
+  transform:translateY(-2px);
+}
+.gen-btn:hover::after{left:120%;}
+.gen-btn:active{transform:translateY(0);box-shadow:0 2px 12px rgba(0,0,0,.2);}
+.gen-btn-icon{font-size:16px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3));}
+
+/* ── PROGRESS ── */
+.progress-wrap{background:var(--forest);padding:0 2rem 1.25rem;}
+.progress-inner{max-width:900px;margin:0 auto;}
+.progress-nums{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;}
+.progress-done{font-size:24px;font-weight:700;color:#fff;}
+.progress-total{font-size:12px;color:rgba(255,255,255,.45);}
+.progress-pct{font-size:12px;color:var(--sage);font-weight:500;}
+.bar-track{height:5px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--sage),#A8D5B5);border-radius:99px;transition:width .4s cubic-bezier(.4,0,.2,1);width:0%;}
+
+/* ── TABS ── */
+.tabs-wrap{background:var(--forest);padding:0 2rem;border-bottom:1px solid rgba(255,255,255,.08);}
+.tabs-inner{max-width:900px;margin:0 auto;display:flex;align-items:stretch;gap:2px;overflow-x:auto;}
+.tabs-inner::-webkit-scrollbar{display:none;}
+.tabs-inner{-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;}
+.tab{flex-shrink:0;padding:9px 13px;font-size:13px;font-weight:500;font-family:'Noto Sans KR',sans-serif;color:rgba(255,255,255,.45);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:5px;}
+.tab:hover{color:rgba(255,255,255,.85);}
+.tab.active{color:#fff;border-bottom-color:var(--sage);}
+.tab-del{font-size:12px;line-height:1;color:rgba(255,255,255,.22);padding:1px 2px;border-radius:3px;transition:all .15s;}
+.tab:hover .tab-del{color:rgba(255,180,160,.7);}
+.tab-del:hover{color:#F5A090!important;background:rgba(255,100,60,.15);}
+.tab-add-btn{flex-shrink:0;align-self:center;margin:0 0 2px 8px;padding:4px 11px;font-size:12px;font-family:'Noto Sans KR',sans-serif;color:rgba(255,255,255,.45);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:6px;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tab-add-btn:hover{color:#fff;background:rgba(255,255,255,.13);border-color:var(--sage);}
+
+/* ── TOOLBAR ── */
+.toolbar{background:var(--cream);padding:.9rem 2rem 0;}
+.toolbar-inner{max-width:900px;margin:0 auto;display:flex;justify-content:flex-end;}
+.tool-btn{font-size:12px;font-family:'Noto Sans KR',sans-serif;color:var(--muted);background:none;border:1px solid var(--border);border-radius:6px;padding:5px 12px;cursor:pointer;transition:all .15s;}
+.tool-btn:hover{background:#fff;color:var(--ember);border-color:var(--ember);}
+
+/* ── MAIN ── */
+.main{max-width:900px;margin:0 auto;padding:1.5rem 1.5rem 4rem;}
+
+/* ── SECTION ── */
+.section{margin-bottom:2rem;animation:fadeUp .3s ease both;border:2px solid transparent;border-radius:12px;transition:border-color .15s,opacity .2s;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.section-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:10px;border-bottom:1.5px solid var(--border);}
+.section-handle{cursor:grab;color:var(--muted);font-size:16px;opacity:.3;padding:0 2px;flex-shrink:0;transition:opacity .15s;user-select:none;line-height:1;}
+.section:hover .section-handle{opacity:.65;}
+.section-handle:active{cursor:grabbing;}
+.section-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.section-name{font-size:14px;font-weight:700;}
+.section-progress{font-size:12px;color:var(--muted);margin-left:auto;}
+.section-move{display:flex;gap:2px;margin-left:4px;}
+.move-btn{font-size:12px;color:var(--muted);background:none;border:1px solid var(--border);border-radius:4px;width:22px;height:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;padding:0;}
+.move-btn:hover:not(:disabled){background:var(--moss);color:#fff;border-color:var(--moss);}
+.move-btn:disabled{opacity:.2;cursor:default;}
+.section-del{font-size:11px;color:var(--muted);background:none;border:1px solid var(--border);border-radius:5px;padding:2px 7px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .15s;margin-left:4px;}
+.section-del:hover{color:#fff;background:#C4622D;border-color:#C4622D;}
+.section.dragging{opacity:.4;border:2px dashed var(--sage)!important;}
+.section.drag-over{border-top:3px solid var(--moss)!important;margin-top:-3px;}
+.ic-green{background:#E8F5ED;color:#4A7C59}.ic-brown{background:#F0E8DC;color:#8B6F47}
+.ic-ember{background:#FAE9E1;color:#C4622D}.ic-sky{background:#E1EDF5;color:#6B9AB8}
+.ic-lav{background:#EDE8F5;color:#8B7BA8}.ic-gold{background:#F5EDD8;color:#C9963A}
+.ic-sage{background:#E4F0E8;color:#4A7C59}
+
+/* ── ITEMS ── */
+.items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;}
+.item{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 11px;cursor:pointer;transition:all .15s;user-select:none;}
+.item:hover{border-color:var(--sage);background:#fff;transform:translateY(-1px);box-shadow:0 2px 8px rgba(45,74,62,.08);}
+.item:active{transform:scale(.98);box-shadow:none;}
+.item.checked{background:#F5FAF6;border-color:rgba(74,124,89,.2);}
+.item.checked .item-label{color:var(--muted);text-decoration:line-through;}
+.item.editing{border-color:var(--moss);background:#fff;box-shadow:0 0 0 3px rgba(74,124,89,.12);transform:none;cursor:default;}
+.check-box{width:18px;height:18px;flex-shrink:0;border-radius:5px;border:1.5px solid #C0D4C8;background:#fff;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.item.checked .check-box{background:var(--moss);border-color:var(--moss);}
+.check-icon{display:none;color:#fff;font-size:11px;}
+.item.checked .check-icon{display:block;}
+.item-label{font-size:13px;line-height:1.4;flex:1;}
+.item-edit-input{flex:1;font-size:13px;font-family:'Noto Sans KR',sans-serif;border:none;outline:none;background:transparent;color:var(--text);padding:0;min-width:0;}
+.badge{font-size:10px;font-weight:700;padding:2px 6px;border-radius:99px;flex-shrink:0;}
+.b-imp{background:#FAE9E1;color:#993C1D}.b-kid{background:#EDE8F5;color:#5C4A80}
+.b-leis{background:#F5EDD8;color:#7A5A15}.b-opt{background:#E4F0E8;color:#2E6B3E}
+.item-edit{opacity:0;flex-shrink:0;font-size:12px;color:#AABFB4;background:none;border:none;cursor:pointer;padding:0 2px;line-height:1;transition:all .15s;}
+.item:hover .item-edit{opacity:1;}
+.item-edit:hover{color:var(--moss)!important;}
+.item-del{opacity:0;flex-shrink:0;font-size:12px;color:#AABFB4;background:none;border:none;cursor:pointer;padding:0 2px;line-height:1;transition:all .15s;}
+.item:hover .item-del{opacity:1;}
+.item-del:hover{color:#C4622D!important;}
+
+/* ── ADD ROW ── */
+.add-item-row{display:flex;gap:6px;margin-top:8px;}
+.add-item-input{flex:1;font-size:13px;font-family:'Noto Sans KR',sans-serif;padding:7px 11px;border:1px dashed rgba(45,74,62,.22);border-radius:8px;background:rgba(255,255,255,.6);color:var(--text);outline:none;transition:border-color .2s;}
+.add-item-input:focus{border-color:var(--moss);background:#fff;}
+.add-item-input::placeholder{color:#AABFB4;}
+.add-item-btn{font-size:13px;font-family:'Noto Sans KR',sans-serif;padding:7px 13px;border-radius:8px;border:1px solid var(--moss);color:var(--moss);background:none;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.add-item-btn:hover{background:var(--moss);color:#fff;}
+
+/* ── EMPTY / CONGRATS ── */
+.congrats{display:none;text-align:center;padding:2rem;background:linear-gradient(135deg,#E8F5ED,#F5FAF6);border-radius:16px;border:1px solid rgba(74,124,89,.2);margin-bottom:2rem;}
+.congrats.show{display:block;}
+.congrats-emoji{font-size:38px;margin-bottom:.5rem;}
+.congrats h2{font-size:19px;color:var(--forest);margin-bottom:.25rem;}
+.congrats p{font-size:13px;color:var(--muted);}
+.empty-state{text-align:center;padding:4rem 1rem;color:var(--muted);}
+.empty-state-emoji{font-size:52px;margin-bottom:1rem;display:block;opacity:.6;}
+.empty-state h3{font-size:17px;font-weight:700;color:var(--forest);margin-bottom:.5rem;}
+.empty-state p{font-size:13px;line-height:1.7;}
+.empty-day{text-align:center;padding:2.5rem 1rem;color:var(--muted);}
+.empty-day-emoji{font-size:32px;margin-bottom:.6rem;}
+.empty-day p{font-size:13px;line-height:1.7;}
+
+/* ── MODALS ── */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;align-items:center;justify-content:center;padding:1rem;}
+.modal-backdrop.open{display:flex;}
+.modal-box{background:#fff;border-radius:16px;padding:2rem;width:min(420px,100%);animation:fadeUp .25s ease;}
+.modal-box h3{font-size:17px;font-weight:700;color:var(--forest);margin-bottom:1.25rem;}
+.modal-field{margin-bottom:1rem;}
+.modal-label{font-size:12px;color:var(--muted);margin-bottom:5px;display:block;}
+.modal-input{width:100%;font-size:14px;font-family:'Noto Sans KR',sans-serif;padding:9px 12px;border:1px solid var(--border);border-radius:8px;outline:none;color:var(--text);transition:border-color .2s;}
+.modal-input:focus{border-color:var(--moss);}
+.emoji-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.emoji-btn{font-size:20px;width:36px;height:36px;border-radius:8px;border:1.5px solid var(--border);background:#FDFAF5;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.emoji-btn:hover{border-color:var(--moss);background:#E8F5ED;}
+.emoji-btn.sel{border-color:var(--moss);background:#E8F5ED;box-shadow:0 0 0 2px rgba(74,124,89,.25);}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:1.5rem;}
+.btn-cancel{font-size:13px;font-family:'Noto Sans KR',sans-serif;padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--muted);cursor:pointer;}
+.btn-cancel:hover{background:var(--cream);}
+.btn-ok{font-size:13px;font-family:'Noto Sans KR',sans-serif;padding:8px 20px;border-radius:8px;border:none;background:var(--moss);color:#fff;cursor:pointer;font-weight:500;}
+.btn-ok:hover{background:var(--forest);}
+.del-box{background:#fff;border-radius:16px;padding:1.75rem;width:min(360px,100%);text-align:center;animation:fadeUp .2s ease;}
+.del-box h3{font-size:16px;font-weight:700;margin-bottom:.5rem;}
+.del-box p{font-size:13px;color:var(--muted);margin-bottom:1.25rem;line-height:1.7;}
+.del-actions{display:flex;gap:8px;justify-content:center;}
+.btn-del{font-size:13px;font-family:'Noto Sans KR',sans-serif;padding:8px 20px;border-radius:8px;border:none;background:#C4622D;color:#fff;cursor:pointer;font-weight:500;}
+.btn-del:hover{background:#9E4A1E;}
+
+/* ══════════════════════════════
+   RESPONSIVE — 태블릿 (768px)
+══════════════════════════════ */
+@media(max-width:768px){
+  .hero{padding:2rem 1.5rem 0;}
+  .cat-wrap,.opts-wrap,.gen-wrap,.progress-wrap,.tabs-wrap,.toolbar{padding-left:1.5rem;padding-right:1.5rem;}
+  .main{padding:1.25rem 1.5rem 3rem;}
+  .cat-grid{grid-template-columns:repeat(2,1fr);gap:8px;}
+  .opts-inner{flex-direction:column;gap:.9rem;}
+  .items-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));}
+  .gen-inner{flex-direction:row;justify-content:space-between;}
+  .gen-hint{font-size:12px;padding:6px 11px;}
+}
+
+/* ══════════════════════════════
+   RESPONSIVE — 모바일 (480px)
+══════════════════════════════ */
+@media(max-width:480px){
+  /* Hero */
+  .hero{padding:1.75rem 1rem 0;}
+  .hero h1{font-size:1.75rem;}
+  .hero-sub{font-size:12px;margin-bottom:1.25rem;}
+  .hero-eyebrow{font-size:9px;letter-spacing:3px;}
+
+  /* 공통 패딩 */
+  .cat-wrap,.opts-wrap,.gen-wrap,.progress-wrap,.tabs-wrap,.toolbar{padding-left:1rem;padding-right:1rem;}
+  .main{padding:1rem .875rem 5rem;}
+
+  /* 카테고리 카드 — 2열 유지, 높이 조정 */
+  .cat-grid{grid-template-columns:repeat(2,1fr);gap:7px;}
+  .cat-card{padding:.75rem .5rem;}
+  .cat-emoji{font-size:22px;margin-bottom:.3rem;}
+  .cat-name{font-size:12px;}
+  .cat-desc{font-size:10px;}
+
+  /* 옵션 세로 배치 */
+  .opts-inner{flex-direction:column;gap:.85rem;}
+  .opt-pills{flex-wrap:wrap;gap:5px;}
+  .pill{font-size:11px;padding:4px 10px;}
+
+  /* 생성 버튼 — 모바일 full-width */
+  .gen-inner{flex-direction:column;align-items:stretch;gap:8px;}
+  .gen-hint{
+    order:0;
+    text-align:center;
+    justify-content:center;
+    font-size:12px;
+    padding:7px 12px;
+  }
+  .gen-btn{
+    order:1;
+    width:100%;
+    justify-content:center;
+    padding:13px 20px;
+    font-size:15px;
+    border-radius:12px;
+  }
+
+  /* 진행률 */
+  .progress-done{font-size:20px;}
+  .progress-total,.progress-pct{font-size:11px;}
+
+  /* 탭 */
+  .tab{padding:8px 10px;font-size:12px;}
+  .tab-add-btn{font-size:11px;padding:4px 9px;}
+
+  /* 섹션 헤더 */
+  .section-head{gap:6px;flex-wrap:wrap;}
+  .section-name{font-size:13px;}
+  .section-progress{font-size:11px;}
+  /* 모바일에서 드래그핸들 숨김 (터치 UX) */
+  .section-handle{display:none;}
+  /* 이동버튼 크기 축소 */
+  .move-btn{width:26px;height:26px;font-size:13px;}
+  .section-del{font-size:11px;padding:3px 7px;}
+
+  /* 항목 그리드 — 1열 */
+  .items-grid{grid-template-columns:1fr;gap:5px;}
+  .item{padding:10px 11px;border-radius:9px;}
+  .item-label{font-size:13px;}
+  /* 모바일: 수정·삭제 버튼 항상 표시 */
+  .item-edit,.item-del{opacity:1 !important;}
+  .item-edit{color:#C0D4C8;}
+  .item-del{color:#C0D4C8;}
+  .badge{font-size:9px;padding:2px 5px;}
+  .check-box{width:20px;height:20px;}
+  .check-icon{font-size:12px;}
+
+  /* 항목 추가 입력 */
+  .add-item-input{font-size:13px;padding:9px 11px;}
+  .add-item-btn{font-size:13px;padding:9px 13px;}
+
+  /* 툴바 */
+  .tool-btn{font-size:12px;padding:6px 14px;}
+
+  /* 모달 */
+  .modal-box{padding:1.5rem 1.25rem;border-radius:14px;}
+  .modal-box h3{font-size:15px;}
+  .modal-input{font-size:14px;}
+  .emoji-btn{width:34px;height:34px;font-size:18px;}
+  .del-box{padding:1.5rem 1.25rem;}
+  .btn-ok,.btn-cancel,.btn-del{font-size:13px;padding:9px 18px;}
+
+  /* 빈 화면 */
+  .empty-state{padding:3rem .5rem;}
+  .empty-state-emoji{font-size:44px;}
+  .empty-state h3{font-size:15px;}
+  .empty-state p{font-size:13px;}
+}
+
+/* 아주 작은 화면 (360px 이하) */
+@media(max-width:360px){
+  .cat-grid{grid-template-columns:repeat(2,1fr);}
+  .cat-card{padding:.65rem .4rem;}
+  .gen-btn{font-size:14px;padding:12px 16px;}
+  .hero h1{font-size:1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Camping Checklist</div>
+  <h1>캠핑 체크리스트</h1>
+  <div class="hero-sub">함께하는 사람, 기간, 스타일, 계절을 선택하면 맞춤 체크리스트가 만들어져요</div>
+</div>
+
+<div class="cat-wrap">
+  <div class="cat-inner">
+    <span class="cat-label">함께하는 사람</span>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="selectCat('family')" id="cat-family">
+        <span class="cat-emoji">👨‍👩‍👧‍👦</span><span class="cat-name">가족</span><span class="cat-desc">아이와 함께하는<br>안전한 캠핑</span>
+      </div>
+      <div class="cat-card" onclick="selectCat('solo')" id="cat-solo">
+        <span class="cat-emoji">🧍</span><span class="cat-name">혼자</span><span class="cat-desc">나만의 시간을 즐기는<br>솔로 캠핑</span>
+      </div>
+      <div class="cat-card" onclick="selectCat('couple')" id="cat-couple">
+        <span class="cat-emoji">👫</span><span class="cat-name">연인</span><span class="cat-desc">둘만의 로맨틱한<br>감성 캠핑</span>
+      </div>
+      <div class="cat-card" onclick="selectCat('friends')" id="cat-friends">
+        <span class="cat-emoji">👯</span><span class="cat-name">친구</span><span class="cat-desc">함께 즐기는<br>신나는 캠핑</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="opts-wrap">
+  <div class="opts-inner">
+    <div class="opt-group">
+      <span class="opt-label">기간</span>
+      <div class="opt-pills">
+        <button class="pill active" onclick="selectOpt('nights','당일치기',this)">당일치기</button>
+        <button class="pill" onclick="selectOpt('nights','1박2일',this)">1박 2일</button>
+        <button class="pill" onclick="selectOpt('nights','2박3일',this)">2박 3일</button>
+        <button class="pill" onclick="selectOpt('nights','3박4일',this)">3박 4일</button>
+      </div>
+    </div>
+    <div class="opt-group">
+      <span class="opt-label">스타일</span>
+      <div class="opt-pills">
+        <button class="pill active" onclick="selectOpt('style','오토캠핑',this)">🚗 오토캠핑</button>
+        <button class="pill" onclick="selectOpt('style','백패킹',this)">🎒 백패킹</button>
+        <button class="pill" onclick="selectOpt('style','글램핑',this)">🛖 글램핑</button>
+        <button class="pill" onclick="selectOpt('style','차박',this)">🚐 차박</button>
+      </div>
+    </div>
+    <div class="opt-group">
+      <span class="opt-label">계절</span>
+      <div class="opt-pills">
+        <button class="pill active" onclick="selectOpt('season','봄',this)">🌸 봄</button>
+        <button class="pill" onclick="selectOpt('season','여름',this)">☀️ 여름</button>
+        <button class="pill" onclick="selectOpt('season','가을',this)">🍂 가을</button>
+        <button class="pill" onclick="selectOpt('season','겨울',this)">❄️ 겨울</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="gen-wrap">
+  <div class="gen-inner">
+    <span class="gen-hint" id="gen-hint">함께하는 사람을 먼저 선택해주세요</span>
+    <button class="gen-btn" id="gen-btn" onclick="generateChecklist()">
+      <span class="gen-btn-icon">✦</span>
+      <span>체크리스트 생성</span>
+    </button>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-nums">
+      <div><span class="progress-done" id="prog-done">0</span><span class="progress-total" id="prog-total"> / 0 완료</span></div>
+      <span class="progress-pct" id="prog-pct">0%</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="bar"></div></div>
+  </div>
+</div>
+
+<div class="tabs-wrap"><div class="tabs-inner" id="tabs"></div></div>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <button class="tool-btn" onclick="resetAll()">↺ 전체 초기화</button>
+  </div>
+</div>
+
+<div class="main" id="main">
+  <div class="empty-state">
+    <span class="empty-state-emoji">🏕️</span>
+    <h3>캠핑 스타일을 선택해주세요</h3>
+    <p>위에서 함께하는 사람, 기간, 스타일, 계절을 선택한 뒤<br><strong>체크리스트 생성</strong> 버튼을 누르면<br>맞춤 체크리스트가 바로 만들어집니다.</p>
+  </div>
+</div>
+
+<!-- Add Day Modal -->
+<div class="modal-backdrop" id="add-modal" onclick="if(event.target===this)closeAdd()">
+  <div class="modal-box">
+    <h3>📅 날짜 추가</h3>
+    <div class="modal-field">
+      <label class="modal-label">날짜 이름 <span style="color:#C4622D">*</span></label>
+      <input class="modal-input" id="day-name-input" placeholder="예: 4일차, 당일치기, 이동일…" maxlength="20">
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">아이콘 선택</label>
+      <div class="emoji-grid" id="emoji-grid"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeAdd()">취소</button>
+      <button class="btn-ok" onclick="confirmAdd()">추가하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Modal -->
+<div class="modal-backdrop" id="del-modal" onclick="if(event.target===this)closeDel()">
+  <div class="del-box">
+    <h3 id="del-title">삭제할까요?</h3>
+    <p id="del-desc"></p>
+    <div class="del-actions">
+      <button class="btn-cancel" onclick="closeDel()">취소</button>
+      <button class="btn-del" onclick="confirmDel()">삭제</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+/* ══════════════════════════════════════
+   스타일별 사전준비 프리셋
+══════════════════════════════════════ */
+const STYLE_PRE = {
+  오토캠핑: [
+    {title:'예약 & 사전 확인',icon:'📋',ic:'ic-green',items:[
+      {label:'캠핑장 예약 확인 (전기 사이트 여부)',t:'imp'},
+      {label:'날씨 확인 (기간 전체 예보)',t:'imp'},
+      {label:'차량 점검 (오일, 타이어, 트렁크)',t:'imp'},
+      {label:'비상 연락처 & 가까운 병원 위치 확인',t:'imp'},
+      {label:'주변 편의시설 (마트, 주유소) 확인',t:'opt'},
+    ]},
+    {title:'쉘터 & 침구',icon:'⛺',ic:'ic-brown',items:[
+      {label:'텐트 (폴대, 팩, 가이라인 포함)',t:'imp'},
+      {label:'타프 또는 리빙쉘',t:'opt'},
+      {label:'침낭 (인원수)',t:'imp'},
+      {label:'매트 또는 에어 패드 (인원수)',t:'imp'},
+      {label:'캠핑 의자 & 테이블',t:'imp'},
+      {label:'담요 or 여분 이불',t:'opt'},
+    ]},
+    {title:'취사 & 요리',icon:'🍳',ic:'ic-ember',items:[
+      {label:'버너 & 가스 카트리지 (여유분)',t:'imp'},
+      {label:'코펠 / 쿠커 세트',t:'imp'},
+      {label:'식기류 (그릇, 수저, 컵)',t:'imp'},
+      {label:'조리 도구 (주걱, 집게, 칼, 도마)',t:'imp'},
+      {label:'바베큐 그릴 & 숯/장작',t:'opt'},
+      {label:'아이스박스 & 얼음',t:'imp'},
+      {label:'조미료 세트',t:'opt'},
+      {label:'세제 & 수세미 & 행주',t:'imp'},
+      {label:'쓰레기봉투 (넉넉히)',t:'imp'},
+      {label:'식재료 & 생수',t:'imp'},
+    ]},
+    {title:'안전 & 조명',icon:'🔦',ic:'ic-sky',items:[
+      {label:'랜턴 (메인 + 보조)',t:'imp'},
+      {label:'헤드 랜턴 (인원수)',t:'imp'},
+      {label:'배터리 & 보조배터리',t:'imp'},
+      {label:'소화기 또는 방화사',t:'imp'},
+      {label:'구급함 (반창고, 소독약, 상비약)',t:'imp'},
+      {label:'모기 기피제 & 모기향',t:'imp'},
+      {label:'멀티탭 or 연장선 (전기 사이트)',t:'opt'},
+    ]},
+  ],
+  백패킹: [
+    {title:'예약 & 사전 확인',icon:'📋',ic:'ic-green',items:[
+      {label:'탐방로 및 야영지 사전 허가 확인',t:'imp'},
+      {label:'날씨 & 일출·일몰 시간 확인',t:'imp'},
+      {label:'비상 연락처 & 응급구조 번호 메모',t:'imp'},
+      {label:'등산 지도 & 나침반 또는 GPS 앱 준비',t:'imp'},
+      {label:'입산 신고 (국립공원 등)',t:'opt'},
+    ]},
+    {title:'경량 쉘터 & 침구',icon:'⛺',ic:'ic-brown',items:[
+      {label:'1인 경량 텐트 or 비박색',t:'imp'},
+      {label:'경량 침낭 (계절 적합 온도)',t:'imp'},
+      {label:'슬리핑 패드 (경량)',t:'imp'},
+      {label:'우의 & 폰초',t:'imp'},
+      {label:'여분 팩 & 줄',t:'opt'},
+    ]},
+    {title:'식량 & 취사',icon:'🍳',ic:'ic-ember',items:[
+      {label:'경량 버너 & 소형 가스 카트리지',t:'imp'},
+      {label:'티타늄 코펠 & 컵',t:'imp'},
+      {label:'행동식 (에너지바, 건조식품)',t:'imp'},
+      {label:'정수 필터 or 정수 알약',t:'imp'},
+      {label:'경량 식기 (숟가락, 젓가락)',t:'imp'},
+      {label:'쓰레기봉투 (LNT 원칙 준수)',t:'imp'},
+    ]},
+    {title:'안전 & 조명',icon:'🔦',ic:'ic-sky',items:[
+      {label:'헤드 랜턴 & 여분 배터리',t:'imp'},
+      {label:'비상 호루라기',t:'imp'},
+      {label:'구급 키트 (경량)',t:'imp'},
+      {label:'보조배터리 (경량)',t:'imp'},
+      {label:'방충 스프레이',t:'imp'},
+      {label:'선크림',t:'imp'},
+    ]},
+    {title:'배낭 & 의류',icon:'🎒',ic:'ic-gold',items:[
+      {label:'적합 용량 배낭 (40~60L)',t:'imp'},
+      {label:'배낭 커버 (방수)',t:'imp'},
+      {label:'등산화 (방수)',t:'imp'},
+      {label:'여분 양말 & 속옷',t:'imp'},
+      {label:'압축 팩 (부피 절약)',t:'opt'},
+      {label:'트레킹 폴',t:'opt'},
+    ]},
+  ],
+  글램핑: [
+    {title:'예약 & 사전 확인',icon:'📋',ic:'ic-green',items:[
+      {label:'글램핑장 예약 & 시설 확인',t:'imp'},
+      {label:'날씨 확인',t:'imp'},
+      {label:'차량 점검 & 경로 확인',t:'imp'},
+      {label:'포함 서비스 확인 (침구, 바베큐 등)',t:'imp'},
+      {label:'비상 연락처 확인',t:'opt'},
+    ]},
+    {title:'개인 용품',icon:'🧴',ic:'ic-lav',items:[
+      {label:'세면도구 (글램핑장 제공 여부 확인)',t:'imp'},
+      {label:'개인 수건',t:'imp'},
+      {label:'슬리퍼 & 실내화',t:'imp'},
+      {label:'개인 상비약',t:'imp'},
+      {label:'보조배터리',t:'opt'},
+    ]},
+    {title:'즐길거리 & 감성 준비',icon:'✨',ic:'ic-lav',items:[
+      {label:'감성 조명 (추가 연출용)',t:'opt'},
+      {label:'블루투스 스피커',t:'opt'},
+      {label:'보드게임 & 카드게임',t:'opt'},
+      {label:'카메라 & 삼각대',t:'opt'},
+      {label:'와인 or 음료',t:'opt'},
+    ]},
+    {title:'취사 & 먹거리',icon:'🍳',ic:'ic-ember',items:[
+      {label:'바베큐 재료 (글램핑장 제공 확인)',t:'imp'},
+      {label:'간식 & 야식거리',t:'opt'},
+      {label:'아침 식재료 (조식 미포함 시)',t:'opt'},
+      {label:'음료 & 생수',t:'imp'},
+    ]},
+  ],
+  차박: [
+    {title:'예약 & 사전 확인',icon:'📋',ic:'ic-green',items:[
+      {label:'차박 가능 장소 확인 (캠핑장/오토캠핑)',t:'imp'},
+      {label:'날씨 확인',t:'imp'},
+      {label:'차량 점검 (배터리, 타이어, 연료)',t:'imp'},
+      {label:'비상 연락처 & 가까운 병원 확인',t:'imp'},
+    ]},
+    {title:'차량 내 침구 & 공간',icon:'🚐',ic:'ic-brown',items:[
+      {label:'차박용 매트리스 or 에어 매트',t:'imp'},
+      {label:'침낭 & 담요',t:'imp'},
+      {label:'암막 커튼 or 차량용 썬쉐이드',t:'imp'},
+      {label:'차량 내부 정리 & 공간 확보',t:'imp'},
+      {label:'환기용 차량 방충망',t:'imp'},
+    ]},
+    {title:'차량 전원 & 장비',icon:'🔌',ic:'ic-sky',items:[
+      {label:'차량용 인버터 or 파워뱅크',t:'imp'},
+      {label:'시거잭 멀티탭',t:'imp'},
+      {label:'보조배터리 (대용량)',t:'imp'},
+      {label:'LED 랜턴 (실내용)',t:'imp'},
+      {label:'12V 냉장고 or 아이스박스',t:'opt'},
+    ]},
+    {title:'취사 & 요리',icon:'🍳',ic:'ic-ember',items:[
+      {label:'차박용 테이블 & 의자 (외부)',t:'imp'},
+      {label:'버너 & 가스 카트리지',t:'imp'},
+      {label:'간편 식기류',t:'imp'},
+      {label:'식재료 & 생수',t:'imp'},
+      {label:'쓰레기봉투',t:'imp'},
+    ]},
+    {title:'안전',icon:'🔦',ic:'ic-gold',items:[
+      {label:'구급함',t:'imp'},
+      {label:'소화기',t:'imp'},
+      {label:'일산화탄소 경보기',t:'imp'},
+      {label:'모기 기피제',t:'imp'},
+      {label:'차량 비상 삼각대',t:'imp'},
+    ]},
+  ],
+};
+
+/* ══════════════════════════════════════
+   PRESET DATA (API 없이 동작)
+══════════════════════════════════════ */
+const PRESETS = {
+  // ── 공통 베이스 섹션 ─────────────────
+  _base: {
+    days_당일치기: [
+      {id:'d0',label:'출발 전날',icon:'📋'},
+      {id:'d1',label:'당일',icon:'🏕️'}
+    ],
+    days_1박2일: [
+      {id:'d0',label:'출발 전날',icon:'📋'},
+      {id:'d1',label:'1일차',icon:'🏕️'},
+      {id:'d2',label:'2일차 (귀가)',icon:'📦'}
+    ],
+    days_2박3일: [
+      {id:'d0',label:'출발 전날',icon:'📋'},
+      {id:'d1',label:'1일차',icon:'🏕️'},
+      {id:'d2',label:'2일차',icon:'☀️'},
+      {id:'d3',label:'3일차 (귀가)',icon:'📦'}
+    ],
+    days_3박4일: [
+      {id:'d0',label:'출발 전날',icon:'📋'},
+      {id:'d1',label:'1일차',icon:'🏕️'},
+      {id:'d2',label:'2일차',icon:'☀️'},
+      {id:'d3',label:'3일차',icon:'🌙'},
+      {id:'d4',label:'4일차 (귀가)',icon:'📦'}
+    ]
+  },
+
+  // ── 공통 사전 준비 섹션 ───────────────
+  _common_pre: [
+    {title:'예약 & 사전 확인',icon:'📋',ic:'ic-green',items:[
+      {label:'캠핑장 예약 확인 (전기 사이트 여부)',t:'imp'},
+      {label:'날씨 확인 (기간 전체 예보)',t:'imp'},
+      {label:'차량 점검 (오일, 타이어, 트렁크)',t:'imp'},
+      {label:'비상 연락처 & 가까운 병원 위치 확인',t:'imp'},
+      {label:'주변 편의시설 (마트, 주유소) 확인',t:'opt'},
+    ]},
+    {title:'쉘터 & 침구',icon:'⛺',ic:'ic-brown',items:[
+      {label:'텐트 (폴대, 팩, 가이라인 포함)',t:'imp'},
+      {label:'타프 또는 리빙쉘',t:'opt'},
+      {label:'침낭 (인원수)',t:'imp'},
+      {label:'매트 또는 에어 패드 (인원수)',t:'imp'},
+      {label:'캠핑 의자 & 테이블',t:'imp'},
+      {label:'담요 or 여분 이불',t:'opt'},
+    ]},
+    {title:'취사 & 요리',icon:'🍳',ic:'ic-ember',items:[
+      {label:'버너 & 가스 카트리지 (여유분)',t:'imp'},
+      {label:'코펠 / 쿠커 세트',t:'imp'},
+      {label:'식기류 (그릇, 수저, 컵)',t:'imp'},
+      {label:'조리 도구 (주걱, 집게, 칼, 도마)',t:'imp'},
+      {label:'바베큐 그릴 & 숯/장작',t:'opt'},
+      {label:'아이스박스 & 얼음',t:'imp'},
+      {label:'조미료 세트',t:'opt'},
+      {label:'세제 & 수세미 & 행주',t:'imp'},
+      {label:'쓰레기봉투 (넉넉히)',t:'imp'},
+      {label:'식재료 & 생수',t:'imp'},
+    ]},
+    {title:'안전 & 조명',icon:'🔦',ic:'ic-sky',items:[
+      {label:'랜턴 (메인 + 보조)',t:'imp'},
+      {label:'헤드 랜턴 (인원수)',t:'imp'},
+      {label:'배터리 & 보조배터리',t:'imp'},
+      {label:'소화기 또는 방화사',t:'imp'},
+      {label:'구급함 (반창고, 소독약, 상비약)',t:'imp'},
+      {label:'모기 기피제 & 모기향',t:'imp'},
+      {label:'멀티탭 or 연장선 (전기 사이트)',t:'opt'},
+    ]},
+  ],
+
+  // ── 공통 귀가 섹션 ───────────────────
+  _common_out: [
+    {title:'철수 & 귀가',icon:'📦',ic:'ic-brown',items:[
+      {label:'아침 식사 & 남은 식재료 처리',t:'imp'},
+      {label:'텐트 & 타프 철수 (건조 확인)',t:'imp'},
+      {label:'모든 짐 차량 탑재',t:'imp'},
+      {label:'쓰레기 분리수거 완료',t:'imp'},
+      {label:'화로대 완전 소화 확인',t:'imp'},
+      {label:'사이트 원상복구 확인',t:'imp'},
+      {label:'체크아웃 완료',t:'imp'},
+    ]}
+  ],
+
+  // ══ 가족 ════════════════════════════
+  family: {
+    _extra_pre: [
+      {title:'아이 전용 용품',icon:'🧒',ic:'ic-lav',items:[
+        {label:'아이 침낭 or 두꺼운 담요',t:'kid'},
+        {label:'아이 모자 & 선글라스',t:'kid'},
+        {label:'아이 전용 의자 or 부스터',t:'kid'},
+        {label:'기저귀 & 물티슈 (넉넉히)',t:'kid'},
+        {label:'아이 장난감 & 야외 놀이도구',t:'kid'},
+        {label:'야광/반사 조끼 or 야간 안전 팔찌',t:'kid'},
+        {label:'아이 간식 & 음료',t:'kid'},
+        {label:'긴소매 옷 (모기 & 아침 냉기 대비)',t:'kid'},
+        {label:'어린이 상비약 & 해열제',t:'kid'},
+      ]},
+
+    ],
+    d1_sections: [
+      {title:'도착 & 사이트 셋팅',icon:'📍',ic:'ic-green',items:[
+        {label:'체크인 & 사이트 배정 확인',t:'imp'},
+        {label:'텐트 & 타프 설치',t:'imp'},
+        {label:'아이 동선 고려한 가구 배치',t:'imp'},
+        {label:'주변 위험 요소 확인 (경사, 물가)',t:'imp'},
+        {label:'아이 놀이 공간 확보',t:'kid'},
+      ]},
+      {title:'저녁 & 첫날 밤',icon:'🔥',ic:'ic-ember',items:[
+        {label:'저녁 식사 준비 & 설거지',t:'imp'},
+        {label:'바베큐 & 캠프파이어',t:'opt'},
+        {label:'음식물 밀봉 보관',t:'imp'},
+        {label:'아이 취침 전 모기 기피제 처리',t:'kid'},
+        {label:'취침 전 가스 & 불 잠금 확인',t:'imp'},
+      ]},
+    ],
+    d2_sections: [
+      {title:'오전 활동',icon:'☀️',ic:'ic-gold',items:[
+        {label:'아침 식사 준비 & 설거지',t:'imp'},
+        {label:'아이와 배드민턴 or 공놀이',t:'leis'},
+        {label:'날씨 & 오늘 일정 확인',t:'imp'},
+      ]},
+      {title:'오후 & 저녁',icon:'🌙',ic:'ic-sky',items:[
+        {label:'점심 식사',t:'imp'},
+        {label:'낮잠 & 자유 시간',t:'opt'},
+        {label:'저녁 바베큐',t:'opt'},
+        {label:'설거지 & 사이트 정리',t:'imp'},
+        {label:'취침 전 안전 점검',t:'imp'},
+      ]},
+    ],
+  },
+
+  // ══ 혼자 ════════════════════════════
+  solo: {
+    _extra_pre: [
+      {title:'개인 장비 & 취미',icon:'🎒',ic:'ic-gold',items:[
+        {label:'1인용 경량 텐트 확인',t:'imp'},
+        {label:'독서 & 전자책 리더',t:'opt'},
+        {label:'카메라 & 삼각대',t:'opt'},
+        {label:'블루투스 스피커',t:'opt'},
+        {label:'노트 & 펜 (감성 기록)',t:'opt'},
+        {label:'낚시 장비 (낚시터 근처 시)',t:'opt'},
+      ]},
+    ],
+    d1_sections: [
+      {title:'도착 & 나만의 공간 꾸미기',icon:'📍',ic:'ic-green',items:[
+        {label:'체크인 & 사이트 확인',t:'imp'},
+        {label:'텐트 설치 & 나만의 분위기 연출',t:'imp'},
+        {label:'주변 트레일 & 볼거리 확인',t:'opt'},
+        {label:'혼자만의 저녁 요리',t:'opt'},
+      ]},
+      {title:'나만의 저녁',icon:'🔥',ic:'ic-ember',items:[
+        {label:'혼자 즐기는 캠프파이어',t:'opt'},
+        {label:'별 관측 or 일몰 감상',t:'opt'},
+        {label:'독서 or 음악 감상',t:'opt'},
+        {label:'취침 전 안전 점검 & 가스 잠금',t:'imp'},
+      ]},
+    ],
+    d2_sections: [
+      {title:'자유로운 하루',icon:'☀️',ic:'ic-gold',items:[
+        {label:'아침 산책 & 트레킹',t:'opt'},
+        {label:'사진 촬영 (풍경, 감성컷)',t:'opt'},
+        {label:'낚시 or 취미 활동',t:'opt'},
+        {label:'느긋한 브런치',t:'opt'},
+      ]},
+      {title:'오후 & 저녁',icon:'🌙',ic:'ic-sky',items:[
+        {label:'자유 시간 & 휴식',t:'opt'},
+        {label:'저녁 자취 요리',t:'imp'},
+        {label:'사이트 정리',t:'imp'},
+        {label:'취침 전 안전 점검',t:'imp'},
+      ]},
+    ],
+  },
+
+  // ══ 연인 ════════════════════════════
+  couple: {
+    _extra_pre: [
+      {title:'감성 & 로맨틱 준비',icon:'💝',ic:'ic-lav',items:[
+        {label:'감성 조명 (전구 스트링라이트)',t:'opt'},
+        {label:'와인 or 샴페인 & 와인잔',t:'opt'},
+        {label:'커플 담요 & 방석',t:'opt'},
+        {label:'간단한 꽃 or 작은 선물',t:'opt'},
+        {label:'함께 할 보드게임',t:'opt'},
+        {label:'카메라 & 삼각대 (커플 사진)',t:'opt'},
+      ]},
+    ],
+    d1_sections: [
+      {title:'도착 & 감성 세팅',icon:'📍',ic:'ic-green',items:[
+        {label:'체크인 & 사이트 확인',t:'imp'},
+        {label:'텐트 & 감성 조명 설치',t:'imp'},
+        {label:'커플 테이블 세팅',t:'opt'},
+        {label:'둘이서 함께하는 첫 요리',t:'opt'},
+      ]},
+      {title:'로맨틱한 밤',icon:'🌙',ic:'ic-lav',items:[
+        {label:'캠프파이어 & 와인 타임',t:'opt'},
+        {label:'별 관측 & 감성 대화',t:'opt'},
+        {label:'함께 준비한 깜짝 이벤트',t:'opt'},
+        {label:'취침 전 가스 & 불 잠금 확인',t:'imp'},
+      ]},
+    ],
+    d2_sections: [
+      {title:'함께하는 아침',icon:'☀️',ic:'ic-gold',items:[
+        {label:'브런치 함께 준비',t:'opt'},
+        {label:'커플 산책 & 사진 촬영',t:'opt'},
+        {label:'주변 명소 함께 탐방',t:'opt'},
+      ]},
+      {title:'오후 & 마지막 밤',icon:'🔥',ic:'ic-ember',items:[
+        {label:'둘만의 요리 도전',t:'opt'},
+        {label:'보드게임 or 야외 활동',t:'opt'},
+        {label:'저녁 캠프파이어 & 마무리',t:'opt'},
+        {label:'취침 전 안전 점검',t:'imp'},
+      ]},
+    ],
+  },
+
+  // ══ 친구 ════════════════════════════
+  friends: {
+    _extra_pre: [
+      {title:'단체 레저 & 놀이 장비',icon:'🎯',ic:'ic-gold',items:[
+        {label:'배드민턴 세트',t:'leis'},
+        {label:'공 (축구공, 프리스비)',t:'leis'},
+        {label:'보드게임 & 카드게임',t:'leis'},
+        {label:'블루투스 스피커 (방수)',t:'leis'},
+        {label:'낚시 장비 (근처 낚시 가능 시)',t:'leis'},
+        {label:'단체 BBQ용 대형 그릴',t:'leis'},
+      ]},
+    ],
+    d1_sections: [
+      {title:'도착 & 단체 세팅',icon:'📍',ic:'ic-green',items:[
+        {label:'체크인 & 사이트 배정 확인',t:'imp'},
+        {label:'텐트 분담해서 설치',t:'imp'},
+        {label:'공동 취사 공간 & 테이블 배치',t:'imp'},
+        {label:'역할 분담 (취사, 청소, 장보기)',t:'opt'},
+      ]},
+      {title:'저녁 바베큐 파티',icon:'🔥',ic:'ic-ember',items:[
+        {label:'단체 바베큐 준비 & 세팅',t:'imp'},
+        {label:'함께하는 저녁 식사',t:'imp'},
+        {label:'캠프파이어 & 단체 게임',t:'leis'},
+        {label:'취침 전 가스 & 불 잠금 확인',t:'imp'},
+      ]},
+    ],
+    d2_sections: [
+      {title:'오전 레저 활동',icon:'☀️',ic:'ic-gold',items:[
+        {label:'아침 식사 (당번 정하기)',t:'imp'},
+        {label:'단체 스포츠 (배드민턴, 공놀이)',t:'leis'},
+        {label:'트레킹 or 주변 탐방',t:'leis'},
+        {label:'낚시 대결',t:'leis'},
+      ]},
+      {title:'오후 & 마지막 파티',icon:'🎯',ic:'ic-lav',items:[
+        {label:'점심 & 자유 시간',t:'imp'},
+        {label:'보드게임 or 카드게임',t:'leis'},
+        {label:'마지막 저녁 파티 준비',t:'opt'},
+        {label:'취침 전 안전 점검',t:'imp'},
+      ]},
+    ],
+  },
+};
+
+// ── 계절별 추가 의류 섹션 ─────────────
+const SEASON_ITEMS = {
+  봄: {title:'봄철 의류 & 개인용품',icon:'🌸',ic:'ic-sage',items:[
+    {label:'긴팔 & 얇은 겉옷 (일교차 대비)',t:'imp'},
+    {label:'방풍 자켓',t:'imp'},
+    {label:'선크림 (자외선 급증)',t:'imp'},
+    {label:'알레르기 약 (꽃가루)',t:'opt'},
+    {label:'편안한 트레킹화',t:'imp'},
+    {label:'모자 & 선글라스',t:'opt'},
+  ]},
+  여름: {title:'여름철 의류 & 개인용품',icon:'☀️',ic:'ic-gold',items:[
+    {label:'얇은 반팔 & 반바지 (여유분)',t:'imp'},
+    {label:'수영복 & 아쿠아슈즈',t:'opt'},
+    {label:'선크림 (SPF 50+)',t:'imp'},
+    {label:'냉감 타월',t:'opt'},
+    {label:'모자 & 선글라스',t:'imp'},
+    {label:'기피제 (여름 모기 집중)',t:'imp'},
+    {label:'쿨링 스프레이',t:'opt'},
+    {label:'텐트 팬 or 환기용품',t:'opt'},
+  ]},
+  가을: {title:'가을철 의류 & 개인용품',icon:'🍂',ic:'ic-brown',items:[
+    {label:'긴팔 & 두꺼운 겉옷',t:'imp'},
+    {label:'방풍 자켓',t:'imp'},
+    {label:'두꺼운 침낭 (기온 급하강)',t:'imp'},
+    {label:'핫팩 (야간 대비)',t:'opt'},
+    {label:'장갑 & 비니',t:'opt'},
+    {label:'모자 & 선글라스',t:'opt'},
+  ]},
+  겨울: {title:'겨울철 의류 & 방한용품',icon:'❄️',ic:'ic-sky',items:[
+    {label:'극동용 침낭 (영하 대비)',t:'imp'},
+    {label:'방한 패딩 & 두꺼운 내의',t:'imp'},
+    {label:'방수 장갑 & 털 모자 & 목도리',t:'imp'},
+    {label:'핫팩 (손난로, 발난로)',t:'imp'},
+    {label:'방한 부츠',t:'imp'},
+    {label:'전기장판 or 핫워터보틀',t:'opt'},
+    {label:'텐트 스커트 (외풍 차단)',t:'opt'},
+    {label:'동파 방지 (수도, 식기 보관)',t:'opt'},
+  ]},
+};
+
+/* ══════════════════════════════════════
+   STATE
+══════════════════════════════════════ */
+const B={imp:'imp',opt:'opt',kid:'kid',leis:'leis'};
+const EMOJIS=['☀️','🌙','🌅','⛅','🌧️','🏕️','🔥','🍳','🎒','🚲','🚗','🛶','🧭','🌲','🏔️','🎣','🛖','🌊','⭐','🎯','🧺','🍖','🏖️','🌿','🎪'];
+const IC_CLS=['ic-green','ic-brown','ic-ember','ic-sky','ic-lav','ic-gold','ic-sage'];
+
+let days=[], sections=[], checked={}, currentDay='all';
+let selectedCat=null, opts={nights:'당일치기',style:'오토캠핑',season:'봄'};
+let selEmoji=EMOJIS[0], pendingDelId=null, pendingDelType=null, pendingDelSk=null, dragSk=null;
+
+/* ── Persist ── */
+function load(){
+  try{
+    const s=localStorage.getItem('camp_v6');
+    if(s){
+      const o=JSON.parse(s);
+      days=(o.days||[]).map(d=>({...d,del:true}));
+      sections=o.sections||[];
+      checked=o.checked||{};
+      selectedCat=o.selectedCat||null;
+      opts=o.opts||opts;
+      if(selectedCat){
+        document.querySelectorAll('.cat-card').forEach(c=>c.classList.remove('active'));
+        const el=document.getElementById('cat-'+selectedCat);
+        if(el) el.classList.add('active');
+      }
+      restorePills();
+    }
+  }catch(e){}
+}
+function save(){try{localStorage.setItem('camp_v6',JSON.stringify({days,sections,checked,selectedCat,opts}));}catch(e){}}
+function restorePills(){
+  ['nights','style','season'].forEach(k=>{
+    document.querySelectorAll('.opt-pills .pill').forEach(p=>{
+      const val=p.getAttribute('data-val');
+      if(val===opts[k]){
+        [...p.parentElement.children].forEach(b=>b.classList.remove('active'));
+        p.classList.add('active');
+      }
+    });
+  });
+}
+
+/* ── Helpers ── */
+function uid(){return 'x'+Math.random().toString(36).slice(2,9);}
+function pickIc(){return IC_CLS[Math.floor(Math.random()*IC_CLS.length)];}
+function getAllItems(){return sections.flatMap(s=>s.items);}
+function getSecs(day){return day==='all'?sections:sections.filter(s=>s.day===day);}
+function secKey(s){return s.day+'__'+s.title.replace(/\W/g,'_');}
+function badgeHtml(t){
+  const m={imp:['b-imp','필수'],kid:['b-kid','아이'],leis:['b-leis','레저'],opt:['b-opt','선택']};
+  const[c,l]=m[t]||m.opt;
+  return`<span class="badge ${c}">${l}</span>`;
+}
+
+/* ── Category & Opts ── */
+function selectCat(cat){
+  selectedCat=cat;
+  document.querySelectorAll('.cat-card').forEach(c=>c.classList.remove('active'));
+  document.getElementById('cat-'+cat).classList.add('active');
+  updateHint();
+}
+function selectOpt(key,val,btn){
+  opts[key]=val;
+  [...btn.parentElement.children].forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  updateHint();
+}
+function updateHint(){
+  const hint=document.getElementById('gen-hint');
+  const catNames={family:'가족',solo:'혼자',couple:'연인',friends:'친구'};
+  if(!selectedCat){hint.textContent='함께하는 사람을 먼저 선택해주세요';return;}
+  hint.textContent=`${catNames[selectedCat]} · ${opts.nights} · ${opts.style} · ${opts.season}`;
+}
+
+/* ── Progress ── */
+function updateProgress(){
+  const all=getAllItems();
+  const done=all.filter(i=>checked[i.id]).length;
+  const pct=all.length?Math.round(done/all.length*100):0;
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('prog-done').textContent=done;
+  document.getElementById('prog-total').textContent=' / '+all.length+' 완료';
+  document.getElementById('prog-pct').textContent=pct+'%';
+  const cg=document.getElementById('congrats');
+  if(cg)cg.className='congrats'+(done===all.length&&all.length>0?' show':'');
+}
+
+/* ── Tabs ── */
+function renderTabs(){
+  const wrap=document.getElementById('tabs');
+  let h=`<button class="tab${currentDay==='all'?' active':''}" onclick="showDay('all')">전체</button>`;
+  days.forEach(d=>{
+    h+=`<button class="tab${currentDay===d.id?' active':''}" onclick="showDay('${d.id}')">
+      ${d.icon} ${d.label}
+      <span class="tab-del" onclick="askDel(event,'${d.id}')">✕</span>
+    </button>`;
+  });
+  h+=`<button class="tab-add-btn" onclick="openAdd()">+ 날짜 추가</button>`;
+  wrap.innerHTML=h;
+}
+
+/* ── Render ── */
+function render(){
+  renderTabs();
+  const main=document.getElementById('main');
+  if(sections.length===0){
+    main.innerHTML=`<div class="empty-state">
+      <span class="empty-state-emoji">🏕️</span>
+      <h3>캠핑 스타일을 선택해주세요</h3>
+      <p>위에서 함께하는 사람, 기간, 스타일, 계절을 선택한 뒤<br><strong>체크리스트 생성</strong> 버튼을 누르면<br>맞춤 체크리스트가 바로 만들어집니다.</p>
+    </div>`;
+    updateProgress();return;
+  }
+  const secs=getSecs(currentDay);
+  const all=getAllItems();
+  const doneAll=all.filter(i=>checked[i.id]).length;
+  let h=`<div id="congrats" class="congrats${doneAll===all.length&&all.length>0?' show':''}">
+    <div class="congrats-emoji">🏕️</div>
+    <h2>완벽하게 준비됐어요!</h2>
+    <p>즐거운 캠핑 되세요. 안전하고 행복한 여정을 응원합니다!</p>
+  </div>`;
+  if(secs.length===0){
+    h+=`<div class="empty-day"><div class="empty-day-emoji">📭</div><p>이 날짜에는 항목이 없어요.</p></div>`;
+    if(currentDay!=='all') h+=`<div style="padding-bottom:2rem;text-align:center"><button class="tool-btn" style="font-size:13px;padding:7px 16px" onclick="addSection('${currentDay}')">+ 섹션 추가</button></div>`;
+  }
+  secs.forEach((sec,si)=>{
+    const done=sec.items.filter(i=>checked[i.id]).length;
+    const sk=secKey(sec);
+    h+=`<div class="section" id="sec-${sk}" style="animation-delay:${si*.04}s"
+        ondragover="onSecDragOver(event,'${sk}')" ondragleave="onSecDragLeave(event)" ondrop="onSecDrop(event,'${sk}')">
+      <div class="section-head">
+        <span class="section-handle" draggable="true" ondragstart="onSecDragStart(event,'${sk}')" ondragend="onSecDragEnd()" title="드래그로 순서 변경">⠿</span>
+        <div class="section-icon ${sec.ic}">${sec.icon}</div>
+        <span class="section-name">${sec.title}</span>
+        <span class="section-progress" id="sp-${sk}">${done} / ${sec.items.length}</span>
+        <div class="section-move">
+          <button class="move-btn" onclick="moveSection('${sk}',-1)" ${si===0?'disabled':''}>▲</button>
+          <button class="move-btn" onclick="moveSection('${sk}',1)" ${si===secs.length-1?'disabled':''}>▼</button>
+        </div>
+        <button class="section-del" onclick="askDelSection(event,'${sk}')">삭제</button>
+      </div>
+      <div class="items-grid">
+        ${sec.items.map(item=>`
+          <div class="item${checked[item.id]?' checked':''}" id="row-${item.id}" onclick="toggle('${item.id}','${sk}')">
+            <div class="check-box"><span class="check-icon" id="chk-${item.id}">${checked[item.id]?'✓':''}</span></div>
+            <span class="item-label" id="lbl-${item.id}">${item.label}</span>
+            ${badgeHtml(item.t)}
+            <button class="item-edit" onclick="startEdit(event,'${item.id}','${sk}')" title="수정">✎</button>
+            <button class="item-del" onclick="delItem(event,'${item.id}','${sk}')" title="삭제">✕</button>
+          </div>`).join('')}
+      </div>
+      <div class="add-item-row">
+        <input class="add-item-input" id="inp-${sk}" placeholder="항목 직접 추가…" maxlength="60"
+          onkeydown="if(event.key==='Enter')addItem('${sk}')">
+        <button class="add-item-btn" onclick="addItem('${sk}')">추가</button>
+      </div>
+    </div>`;
+  });
+  if(secs.length>0&&currentDay!=='all') h+=`<div style="padding-bottom:2rem"><button class="tool-btn" style="font-size:13px;padding:7px 16px" onclick="addSection('${currentDay}')">+ 섹션 추가</button></div>`;
+  main.innerHTML=h;
+  updateProgress();
+}
+
+/* ══════════════════════════════════════
+   GENERATE (API 없이 프리셋 사용)
+══════════════════════════════════════ */
+function generateChecklist(){
+  if(!selectedCat){alert('함께하는 사람을 먼저 선택해주세요!');return;}
+  days=[];sections=[];checked={};currentDay='all';
+
+  const preset=PRESETS[selectedCat];
+  const nightKey=opts.nights;
+  const dayDefs=PRESETS._base['days_'+nightKey]||PRESETS._base.days_당일치기;
+  const nightCount={'당일치기':0,'1박2일':1,'2박3일':2,'3박4일':3}[nightKey]||0;
+
+  dayDefs.forEach(d=>days.push({...d,del:true}));
+
+  // 출발 전날 공통 섹션
+  const d0id=dayDefs[0].id;
+  // 스타일별 공통 사전준비 섹션 선택
+  const stylePre = STYLE_PRE[opts.style] || PRESETS._common_pre;
+  stylePre.forEach(s=>sections.push({...s,day:d0id,items:s.items.map(i=>({...i,id:uid()}))}));
+  // 카테고리별 사전 준비 추가 섹션
+  (preset._extra_pre||[]).forEach(s=>sections.push({...s,day:d0id,items:s.items.map(i=>({...i,id:uid()}))}));
+  // 계절 의류 섹션
+  const seasonSec=SEASON_ITEMS[opts.season];
+  if(seasonSec) sections.push({...seasonSec,day:d0id,items:seasonSec.items.map(i=>({...i,id:uid()}))});
+
+  // 1일차
+  if(dayDefs.length>1){
+    const d1id=dayDefs[1].id;
+    (preset.d1_sections||[]).forEach(s=>sections.push({...s,day:d1id,items:s.items.map(i=>({...i,id:uid()}))}));
+  }
+  // 중간일(2일차 이상)
+  for(let n=2;n<=nightCount;n++){
+    if(dayDefs[n]){
+      const did=dayDefs[n].id;
+      (preset.d2_sections||[]).forEach(s=>sections.push({...s,day:did,items:s.items.map(i=>({...i,id:uid()}))}));
+    }
+  }
+  // 귀가일 (마지막 날)
+  const lastDay=dayDefs[dayDefs.length-1];
+  if(dayDefs.length>1){
+    PRESETS._common_out.forEach(s=>sections.push({...s,day:lastDay.id,items:s.items.map(i=>({...i,id:uid()}))}));
+  }
+
+  save();render();
+}
+
+/* ── Interactions ── */
+function toggle(id,sk){
+  checked[id]=!checked[id];
+  const row=document.getElementById('row-'+id);
+  const chk=document.getElementById('chk-'+id);
+  if(row)row.className='item'+(checked[id]?' checked':'');
+  if(chk)chk.innerHTML=checked[id]?'✓':'';
+  const sec=sections.find(s=>secKey(s)===sk);
+  if(sec){const sp=document.getElementById('sp-'+sk);if(sp)sp.textContent=sec.items.filter(i=>checked[i.id]).length+' / '+sec.items.length;}
+  updateProgress();save();
+}
+function showDay(day){currentDay=day;render();}
+function addItem(sk){
+  const inp=document.getElementById('inp-'+sk);
+  if(!inp)return;
+  const label=inp.value.trim();
+  if(!label){inp.focus();return;}
+  const sec=sections.find(s=>secKey(s)===sk);
+  if(!sec)return;
+  sec.items.push({id:uid(),label,t:B.opt});
+  save();render();
+}
+function addSection(dayId){
+  const name=prompt('섹션 이름을 입력하세요:');
+  if(!name||!name.trim())return;
+  const d=days.find(x=>x.id===dayId);
+  sections.push({day:dayId,title:name.trim(),icon:d?d.icon:'📋',ic:pickIc(),items:[]});
+  save();render();
+}
+function resetAll(){
+  if(!confirm('모든 체크를 초기화할까요?'))return;
+  checked={};save();render();
+}
+
+/* ── Inline Edit ── */
+function startEdit(e,itemId,sk){
+  e.stopPropagation();
+  const row=document.getElementById('row-'+itemId);
+  const lbl=document.getElementById('lbl-'+itemId);
+  if(!row||!lbl)return;
+  row.onclick=null;row.classList.add('editing');
+  const current=lbl.textContent;
+  const inp=document.createElement('input');
+  inp.className='item-edit-input';inp.value=current;inp.maxLength=80;
+  lbl.replaceWith(inp);inp.focus();inp.select();
+  function commit(){
+    const val=inp.value.trim();
+    if(val&&val!==current){
+      const sec=sections.find(s=>secKey(s)===sk);
+      if(sec){const item=sec.items.find(i=>i.id===itemId);if(item)item.label=val;save();}
+    }
+    render();
+  }
+  inp.addEventListener('keydown',e2=>{if(e2.key==='Enter'){e2.preventDefault();commit();}if(e2.key==='Escape'){e2.preventDefault();render();}});
+  inp.addEventListener('blur',()=>setTimeout(commit,100));
+}
+
+/* ── Section Move ── */
+function moveSection(sk,dir){
+  const secs=getSecs(currentDay);
+  const idx=secs.findIndex(s=>secKey(s)===sk);if(idx<0)return;
+  const target=idx+dir;if(target<0||target>=secs.length)return;
+  const gA=sections.indexOf(secs[idx]),gB=sections.indexOf(secs[target]);
+  if(gA<0||gB<0)return;
+  [sections[gA],sections[gB]]=[sections[gB],sections[gA]];
+  save();render();
+}
+
+/* ── Drag & Drop ── */
+function onSecDragStart(e,sk){
+  dragSk=sk;e.dataTransfer.effectAllowed='move';
+  setTimeout(()=>{const el=document.getElementById('sec-'+sk);if(el)el.classList.add('dragging');},0);
+}
+function onSecDragEnd(){
+  document.querySelectorAll('.section').forEach(el=>el.classList.remove('dragging','drag-over'));dragSk=null;
+}
+function onSecDragOver(e,sk){
+  if(!dragSk||dragSk===sk)return;e.preventDefault();
+  document.querySelectorAll('.section').forEach(el=>el.classList.remove('drag-over'));
+  const el=document.getElementById('sec-'+sk);if(el)el.classList.add('drag-over');
+}
+function onSecDragLeave(e){e.currentTarget.classList.remove('drag-over');}
+function onSecDrop(e,targetSk){
+  e.preventDefault();if(!dragSk||dragSk===targetSk){onSecDragEnd();return;}
+  const secs=getSecs(currentDay);
+  const fromIdx=secs.findIndex(s=>secKey(s)===dragSk);
+  const toIdx=secs.findIndex(s=>secKey(s)===targetSk);
+  if(fromIdx<0||toIdx<0){onSecDragEnd();return;}
+  const gFrom=sections.indexOf(secs[fromIdx]);
+  const[moved]=sections.splice(gFrom,1);
+  const newTo=sections.indexOf(secs[toIdx<fromIdx?toIdx:toIdx-1]);
+  sections.splice(newTo+(toIdx>fromIdx?1:0),0,moved);
+  dragSk=null;save();render();
+}
+
+/* ── Delete Modals ── */
+function askDel(e,dayId){
+  e.stopPropagation();pendingDelType='day';pendingDelId=dayId;pendingDelSk=null;
+  const d=days.find(x=>x.id===dayId);
+  const sc=sections.filter(s=>s.day===dayId).length;
+  document.getElementById('del-title').textContent='날짜를 삭제할까요?';
+  document.getElementById('del-desc').innerHTML=`<strong>${d?d.icon+' '+d.label:''}</strong> 날짜를 삭제합니다.<br>`+(sc>0?`${sc}개 섹션의 모든 항목이 함께 삭제됩니다.`:'이 날짜에는 항목이 없습니다.');
+  document.getElementById('del-modal').classList.add('open');
+}
+function askDelSection(e,sk){
+  e.stopPropagation();pendingDelType='section';pendingDelSk=sk;pendingDelId=null;
+  const sec=sections.find(s=>secKey(s)===sk);
+  document.getElementById('del-title').textContent='섹션을 삭제할까요?';
+  document.getElementById('del-desc').innerHTML=sec?`<strong>${sec.icon} ${sec.title}</strong> 섹션을 삭제합니다.<br>${sec.items.length}개 항목이 함께 삭제됩니다.`:'';
+  document.getElementById('del-modal').classList.add('open');
+}
+function delItem(e,itemId,sk){
+  e.stopPropagation();
+  const sec=sections.find(s=>secKey(s)===sk);if(!sec)return;
+  const item=sec.items.find(i=>i.id===itemId);if(!item)return;
+  pendingDelType='item';pendingDelId=itemId;pendingDelSk=sk;
+  document.getElementById('del-title').textContent='항목을 삭제할까요?';
+  document.getElementById('del-desc').innerHTML=`<strong>${item.label}</strong> 항목을 삭제합니다.`;
+  document.getElementById('del-modal').classList.add('open');
+}
+function closeDel(){document.getElementById('del-modal').classList.remove('open');pendingDelId=null;pendingDelSk=null;pendingDelType=null;}
+function confirmDel(){
+  if(pendingDelType==='day'){
+    const dayId=pendingDelId;
+    days=days.filter(d=>d.id!==dayId);
+    sections.filter(s=>s.day===dayId).forEach(s=>s.items.forEach(i=>delete checked[i.id]));
+    sections=sections.filter(s=>s.day!==dayId);
+    if(currentDay===dayId)currentDay='all';
+  }else if(pendingDelType==='section'){
+    const sec=sections.find(s=>secKey(s)===pendingDelSk);
+    if(sec){sec.items.forEach(i=>delete checked[i.id]);sections=sections.filter(s=>secKey(s)!==pendingDelSk);}
+  }else if(pendingDelType==='item'){
+    const sec=sections.find(s=>secKey(s)===pendingDelSk);
+    if(sec){delete checked[pendingDelId];sec.items=sec.items.filter(i=>i.id!==pendingDelId);}
+  }
+  save();closeDel();render();
+}
+
+/* ── Add Day Modal ── */
+function openAdd(){
+  selEmoji=EMOJIS[0];
+  document.getElementById('day-name-input').value='';
+  const grid=document.getElementById('emoji-grid');
+  grid.innerHTML=EMOJIS.map(e=>`<button class="emoji-btn${e===selEmoji?' sel':''}" onclick="pickEmoji('${e}',this)">${e}</button>`).join('');
+  document.getElementById('add-modal').classList.add('open');
+  setTimeout(()=>document.getElementById('day-name-input').focus(),80);
+}
+function closeAdd(){document.getElementById('add-modal').classList.remove('open');}
+function pickEmoji(e,btn){selEmoji=e;document.querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+function confirmAdd(){
+  const name=document.getElementById('day-name-input').value.trim();
+  if(!name){document.getElementById('day-name-input').focus();return;}
+  const id='custom_'+uid();
+  days.push({id,label:name,icon:selEmoji,ic:pickIc(),del:true});
+  currentDay=id;save();closeAdd();render();
+}
+document.getElementById('day-name-input').addEventListener('keydown',e=>{if(e.key==='Enter')confirmAdd();});
+
+// data-val 속성 추가 (pill 복원용)
+document.querySelectorAll('.opt-pills .pill').forEach(btn=>{
+  const onclick=btn.getAttribute('onclick')||'';
+  const m=onclick.match(/'([^']+)'\s*,\s*this/);
+  if(m) btn.setAttribute('data-val',m[1]);
+});
+
+load();render();
+</script>
+</body>
+</html>
